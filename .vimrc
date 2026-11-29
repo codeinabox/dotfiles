@@ -195,9 +195,6 @@ Plug 'kassio/neoterm'
 	" }}}
 " Neovim specific plugins {{{
 if has('nvim')
-	Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
-		let g:deoplete#enable_at_startup = 1
-	Plug 'deoplete-plugins/deoplete-lsp'
 	Plug 'neovim/nvim-lspconfig'
 	Plug 'williamboman/mason.nvim'
 	Plug 'williamboman/mason-lspconfig.nvim'
