@@ -233,11 +233,6 @@ set complete+=kspell
 " Turn on line numbers
 set number
 
-" Add ALE as a Deoplete source 
-if exists('*deoplete#custom#option')
-  call deoplete#custom#option('sources', {'_': ['ale']})
-endif
-
 " Status bar
 set laststatus=2     " always show
 
