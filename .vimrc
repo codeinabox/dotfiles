@@ -374,6 +374,11 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 " Turn off complete option preview
 set completeopt-=preview
 
+" Enable autocomplete
+if exists('+autocomplete') && !has('nvim')
+  set autocomplete
+endif
+
 " UltiSnips triggers as a 'complete' F source, so snippet triggers appear in the
 " same merged menu as LSP (o in Neovim via 'autocomplete'), spell (kspell) and
 " buffer words. Snippet items are marked via user_data; CompleteDone expands the
