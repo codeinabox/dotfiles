@@ -373,6 +373,50 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 " Completion {{{
 " Turn off complete option preview
 set completeopt-=preview
+
+" UltiSnips triggers as a 'complete' F source, so snippet triggers appear in the
+" same merged menu as LSP (o in Neovim via 'autocomplete'), spell (kspell) and
+" buffer words. Snippet items are marked via user_data; CompleteDone expands the
+" accepted trigger in place. Works in both Neovim and plain Vim (in Vim the F
+" source is picked up by i_CTRL-N / omni-style completion).
+function! UltiSnipsComplete(findstart, base) abort
+  if a:findstart
+    " find the start of the keyword under the cursor (:h complete-functions)
+    let l:col = col('.') - 1
+    let l:line = getline('.')
+    while l:col > 0 && l:line[l:col - 1] =~# '\k'
+      let l:col -= 1
+    endwhile
+    return l:col
+  endif
+  let l:items = []
+  for [l:trigger, l:desc] in items(UltiSnips#SnippetsInCurrentScope())
+    " case-insensitive prefix filter (==?) so ignorecase/fuzzy matching still work
+    if l:trigger[: len(a:base) - 1] ==? a:base
+      call add(l:items, {
+      \   'word': l:trigger,
+      \   'abbr': l:trigger,
+      \   'menu': '[snip]',
+      \   'info': l:desc,
+      \   'kind': 'snippet',
+      \   'user_data': 'ultisnips',
+      \ })
+    endif
+  endfor
+  return l:items
+endfunction
+set complete+=FUltiSnipsComplete
+
+function! UltiSnipsExpandCompleted() abort
+  let l:ud = get(v:completed_item, 'user_data', '')
+  if type(l:ud) == v:t_string && l:ud ==# 'ultisnips'
+    call UltiSnips#ExpandSnippet()
+  endif
+endfunction
+augroup UltiSnipsComplete
+  autocmd!
+  autocmd CompleteDone * call UltiSnipsExpandCompleted()
+augroup END
 " }}}
 
 " Emoji {{{
