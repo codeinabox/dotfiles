@@ -48,6 +48,16 @@ vim.api.nvim_create_autocmd({"TermOpen"}, {
   command = "setlocal nospell",
 })
 
+-- No autocomplete menu while typing in the Telescope prompt ('autocomplete' is
+-- global-local, so switch it off buffer-locally)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "TelescopePrompt",
+  group = vim.api.nvim_create_augroup("my.completion", {}),
+  callback = function()
+    vim.bo.autocomplete = false
+  end,
+})
+
 -- Set test strategy to toggleterm
 vim.g['test#strategy'] = "toggleterm"
 
