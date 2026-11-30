@@ -374,6 +374,8 @@ endif
 set completeopt-=preview
 
 set completeopt+=fuzzy,menuone,noselect,popup
+
+" Consult omnifunc as a source
 set complete+=o
 
 " Add UltiSnips triggers as a complete source
