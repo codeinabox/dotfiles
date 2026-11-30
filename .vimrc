@@ -365,9 +365,6 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 " }}}
 
 " Completion {{{
-" Turn off complete option preview
-set completeopt-=preview
-
 " Enable autocomplete
 if exists('+autocomplete')
   set autocomplete
@@ -376,11 +373,10 @@ endif
 set completeopt+=fuzzy,menuone,noselect,popup
 set complete+=o
 
-" UltiSnips triggers as a 'complete' F source, so snippet triggers appear in the
-" same merged menu as LSP (o in Neovim via 'autocomplete'), spell (kspell) and
-" buffer words. Snippet items are marked via user_data; CompleteDone expands the
-" accepted trigger in place. Works in both Neovim and plain Vim (in Vim the F
-" source is picked up by i_CTRL-N / omni-style completion).
+" Turn off complete option preview
+set completeopt-=preview
+
+" Add UltiSnips triggers as a complete source
 function! UltiSnipsComplete(findstart, base) abort
   if a:findstart
     " find the start of the keyword under the cursor (:h complete-functions)
@@ -415,6 +411,7 @@ function! UltiSnipsExpandCompleted() abort
     call UltiSnips#ExpandSnippet()
   endif
 endfunction
+
 augroup UltiSnipsComplete
   autocmd!
   autocmd CompleteDone * call UltiSnipsExpandCompleted()
