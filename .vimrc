@@ -198,9 +198,6 @@ if has('nvim')
 	Plug 'neovim/nvim-lspconfig'
 	Plug 'williamboman/mason.nvim'
 	Plug 'williamboman/mason-lspconfig.nvim'
-	Plug 'Shougo/neco-vim'
-	Plug 'deathlyfrantic/deoplete-spell'
-	Plug 'zchee/deoplete-go', { 'for': 'go', 'do': 'make'}
 	Plug 'LunarVim/bigfile.nvim'
 	Plug 'akinsho/toggleterm.nvim'
 	Plug 'nvim-lua/plenary.nvim'
