@@ -379,7 +379,7 @@ set completeopt+=fuzzy,menuone,noselect,popup
 set complete+=o
 
 " Add UltiSnips triggers as a complete source
-function! UltiSnipsComplete(findstart, base) abort
+function! USnippetsComplete(findstart, base) abort
   if a:findstart
     " find the start of the keyword under the cursor (:h complete-functions)
     let l:col = col('.') - 1
@@ -391,9 +391,7 @@ function! UltiSnipsComplete(findstart, base) abort
   endif
   let l:items = []
   for [l:trigger, l:desc] in items(UltiSnips#SnippetsInCurrentScope())
-    " case-insensitive prefix filter (==?) so ignorecase/fuzzy matching still work;
-    " skip the filter when base is empty (findstart found no keyword chars) —
-    " l:trigger[:-1] would otherwise never match
+    " case-insensitive prefix filter; skip when base is empty
     if empty(a:base) || l:trigger[: len(a:base) - 1] ==? a:base
       call add(l:items, {
       \   'word': l:trigger,
@@ -405,18 +403,18 @@ function! UltiSnipsComplete(findstart, base) abort
   endfor
   return l:items
 endfunction
-set complete+=FUltiSnipsComplete
+set complete+=FUSnippetsComplete
 
-function! UltiSnipsExpandCompleted() abort
+function! USnippetsExpandCompleted() abort
   let l:ud = get(v:completed_item, 'user_data', '')
   if type(l:ud) == v:t_string && l:ud ==# 'ultisnips'
     call UltiSnips#ExpandSnippet()
   endif
 endfunction
 
-augroup UltiSnipsComplete
+augroup USnippetsComplete
   autocmd!
-  autocmd CompleteDone * call UltiSnipsExpandCompleted()
+  autocmd CompleteDone * call USnippetsExpandCompleted()
 augroup END
 " }}}
 
