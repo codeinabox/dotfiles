@@ -3,21 +3,6 @@ vim.cmd("source ~/.vimrc")
 
 local lsp_augroup = vim.api.nvim_create_augroup("my.lsp", {})
 
--- Show suggestions only after two characters: 'autocomplete' has no
--- minimum-chars option, so close the menu while the keyword prefix is shorter
--- than two characters; it reopens automatically on the next keystroke.
--- Uses CompleteChanged (not TextChangedI) because the menu opens asynchronously
--- after 'autocompletetimeout', i.e. after TextChangedI has already fired.
--- vim.api.nvim_create_autocmd("CompleteChanged", {
---   group = lsp_augroup,
---   callback = function(ev)
---     if vim.fn.pumvisible() == 0 then return end
---     local row, col = unpack(vim.api.nvim_win_get_cursor(0))
---     local prefix = vim.fn.matchstr(vim.api.nvim_buf_get_lines(ev.buf, row - 1, row, false)[1]:sub(1, col), "\\k\\+$")
---     if #prefix < 2 then vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-e>", true, false, true), "m", false) end
---   end,
--- })
-
 vim.api.nvim_create_autocmd("LspAttach", {
   group = lsp_augroup,
   callback = function(ev)
@@ -25,12 +10,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/completion") then
       vim.lsp.completion.enable(true, client.id, ev.buf, {})
     end
-    -- local map = function(lhs, rhs)
-    --   vim.keymap.set("n", lhs, rhs, { buffer = ev.buf })
-    -- end
-    -- map("gd", vim.lsp.buf.definition)
-    -- map("K", vim.lsp.buf.hover)
-    -- map("gr", vim.lsp.buf.references)
   end,
 })
 
