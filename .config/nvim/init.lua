@@ -1,10 +1,9 @@
 -- Neovim configuration to extend .vimrc
 vim.cmd("source ~/.vimrc")
 
--- Native LSP insert-mode completion, Vim uses yegappan/lsp
+-- Native LSP insert-mode completion
 vim.opt.completeopt:append({ "fuzzy", "menuone", "noselect", "popup" })
 vim.opt.complete:append("o")
-vim.o.autocomplete = true
 
 local lsp_augroup = vim.api.nvim_create_augroup("my.lsp", {})
 

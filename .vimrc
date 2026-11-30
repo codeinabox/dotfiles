@@ -372,7 +372,7 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 set completeopt-=preview
 
 " Enable autocomplete
-if exists('+autocomplete') && !has('nvim')
+if exists('+autocomplete')
   set autocomplete
 endif
 
