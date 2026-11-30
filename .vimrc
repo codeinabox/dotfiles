@@ -370,11 +370,11 @@ if exists('+autocomplete')
   set autocomplete
 endif
 
-set completeopt+=fuzzy,menuone,noselect,popup
-set complete+=o
-
 " Turn off complete option preview
 set completeopt-=preview
+
+set completeopt+=fuzzy,menuone,noselect,popup
+set complete+=o
 
 " Add UltiSnips triggers as a complete source
 function! UltiSnipsComplete(findstart, base) abort
