@@ -395,7 +395,7 @@ function! UltiSnipsComplete(findstart, base) abort
     if empty(a:base) || l:trigger[: len(a:base) - 1] ==? a:base
       call add(l:items, {
       \   'word': l:trigger,
-   	  \   'kind': 'snippet',
+      \   'kind': 'snippet',
       \   'info': l:desc,
       \   'user_data': 'ultisnips',
       \ })
