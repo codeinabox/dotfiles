@@ -389,14 +389,14 @@ function! UltiSnipsComplete(findstart, base) abort
   endif
   let l:items = []
   for [l:trigger, l:desc] in items(UltiSnips#SnippetsInCurrentScope())
-    " case-insensitive prefix filter (==?) so ignorecase/fuzzy matching still work
-    if l:trigger[: len(a:base) - 1] ==? a:base
+    " case-insensitive prefix filter (==?) so ignorecase/fuzzy matching still work;
+    " skip the filter when base is empty (findstart found no keyword chars) —
+    " l:trigger[:-1] would otherwise never match
+    if empty(a:base) || l:trigger[: len(a:base) - 1] ==? a:base
       call add(l:items, {
       \   'word': l:trigger,
-      \   'abbr': l:trigger,
-      \   'menu': '[snip]',
+   	  \   'kind': 'snippet',
       \   'info': l:desc,
-      \   'kind': 'snippet',
       \   'user_data': 'ultisnips',
       \ })
     endif
