@@ -1,6 +1,16 @@
 -- Neovim configuration to extend .vimrc
 vim.cmd("source ~/.vimrc")
 
+-- Shortcut to reload ~/.config/nvim/init.lua
+vim.keymap.set('n', '<Leader>r', '<cmd>luafile ~/.config/nvim/init.lua<CR>')
+
+-- Turn off spell check in terminal
+vim.api.nvim_create_autocmd({"TermOpen"}, {
+  pattern = {"*"},
+  command = "setlocal nospell",
+})
+
+-- Enable LSP auto-completion
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("my.lsp", {})
   callback = function(ev)
@@ -11,17 +21,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Shortcut to reload ~/.config/nvim/init.lua
-vim.keymap.set('n', '<Leader>r', '<cmd>luafile ~/.config/nvim/init.lua<CR>')
-
--- Turn off spell check in terminal
-vim.api.nvim_create_autocmd({"TermOpen"}, {
-  pattern = {"*"},
-  command = "setlocal nospell",
-})
-
--- No autocomplete menu while typing in the Telescope prompt ('autocomplete' is
--- global-local, so switch it off buffer-locally)
+-- No auto-completion menu in the Telescope prompt
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "TelescopePrompt",
   group = vim.api.nvim_create_augroup("my.completion", {}),
