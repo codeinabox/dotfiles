@@ -1,10 +1,6 @@
 -- Neovim configuration to extend .vimrc
 vim.cmd("source ~/.vimrc")
 
--- Native LSP insert-mode completion
-vim.opt.completeopt:append({ "fuzzy", "menuone", "noselect", "popup" })
-vim.opt.complete:append("o")
-
 local lsp_augroup = vim.api.nvim_create_augroup("my.lsp", {})
 
 -- Show suggestions only after two characters: 'autocomplete' has no

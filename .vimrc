@@ -376,6 +376,9 @@ if exists('+autocomplete')
   set autocomplete
 endif
 
+set completeopt+=fuzzy,menuone,noselect,popup
+set complete+=o
+
 " UltiSnips triggers as a 'complete' F source, so snippet triggers appear in the
 " same merged menu as LSP (o in Neovim via 'autocomplete'), spell (kspell) and
 " buffer words. Snippet items are marked via user_data; CompleteDone expands the
