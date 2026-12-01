@@ -180,7 +180,8 @@ Plug 'SirVer/ultisnips'
 	" UltiSnips {{{
 	let g:snips_author=$AUTHOR
 	let g:UltiSnipsListSnippets="<c-d>"
-    let g:UltiSnipsExpandTrigger = "<nop>" " disable expansion with <Tab> as handled by completion
+	" disable expansion with <Tab> as handled by completion
+    let g:UltiSnipsExpandTrigger = "<nop>"
 	autocmd BufRead,BufNewFile,BufEnter *Spec.php UltiSnipsAddFiletypes php-phpspec
 	" }}}
 Plug 'honza/vim-snippets'
