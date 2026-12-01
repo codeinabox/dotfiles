@@ -371,10 +371,11 @@ if exists('+autocomplete')
   set autocomplete
 endif
 			
-" Disable autocomplete whitespace
+" Disable autocomplete whitespace, skipping buffers where completion was
+" intentionally disabled buffer-locally
 augroup DisableAutocompleteOnWhitespace
   autocmd!
-  autocmd InsertCharPre * let &l:autocomplete = v:char !~# '\s'
+  autocmd InsertCharPre * if &buftype ==# '' | let &l:autocomplete = v:char !~# '\s' | endif
 augroup END
 
 " Turn off complete option preview
