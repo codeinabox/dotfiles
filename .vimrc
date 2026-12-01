@@ -179,7 +179,6 @@ Plug 'mtth/scratch.vim'
 Plug 'SirVer/ultisnips'
 	" UltiSnips {{{
 	let g:snips_author=$AUTHOR
-	let g:UltiSnipsListSnippets="<c-d>"
 	" disable expansion with <Tab> as handled by completion
     let g:UltiSnipsExpandTrigger = "<nop>"
 	autocmd BufRead,BufNewFile,BufEnter *Spec.php UltiSnipsAddFiletypes php-phpspec
