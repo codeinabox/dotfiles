@@ -373,7 +373,7 @@ endif
 " Turn off complete option preview
 set completeopt-=preview
 
-set completeopt+=fuzzy,menuone,noselect,popup
+set completeopt+=menuone,noselect,popup
 
 " Consult omnifunc as a source
 set complete+=o
