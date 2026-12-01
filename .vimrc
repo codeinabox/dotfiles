@@ -180,6 +180,7 @@ Plug 'SirVer/ultisnips'
 	" UltiSnips {{{
 	let g:snips_author=$AUTHOR
 	let g:UltiSnipsListSnippets="<c-d>"
+    let g:UltiSnipsExpandTrigger = "<nop>" " disable expansion with <Tab> as handled by completion
 	autocmd BufRead,BufNewFile,BufEnter *Spec.php UltiSnipsAddFiletypes php-phpspec
 	" }}}
 Plug 'honza/vim-snippets'
@@ -369,6 +370,12 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 if exists('+autocomplete')
   set autocomplete
 endif
+			
+" Disable autocomplete whitespace
+augroup DisableAutocompleteOnWhitespace
+  autocmd!
+  autocmd InsertCharPre * let &l:autocomplete = v:char !~# '\s'
+augroup END
 
 " Turn off complete option preview
 set completeopt-=preview
