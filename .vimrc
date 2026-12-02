@@ -205,7 +205,6 @@ if has('nvim')
 	Plug 'deathlyfrantic/deoplete-spell'
 	Plug 'zchee/deoplete-go', { 'for': 'go', 'do': 'make'}
 	Plug 'LunarVim/bigfile.nvim'
-	Plug 'wtfox/claude-chat.nvim'
 	Plug 'akinsho/toggleterm.nvim'
 	Plug 'nvim-lua/plenary.nvim'
 	Plug 'nvim-telescope/telescope.nvim'
