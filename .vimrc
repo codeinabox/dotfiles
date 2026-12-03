@@ -378,9 +378,7 @@ augroup DisableAutocompleteOnWhitespace
   autocmd InsertCharPre * if &buftype ==# '' | let &l:autocomplete = v:char !~# '\s' | endif
 augroup END
 
-" Turn off complete option preview
-set completeopt-=preview
-
+" Show the popup menu
 set completeopt+=menuone,noselect,popup
 
 " Consult omnifunc as a source
