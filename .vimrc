@@ -179,7 +179,8 @@ Plug 'mtth/scratch.vim'
 Plug 'SirVer/ultisnips'
 	" UltiSnips {{{
 	let g:snips_author=$AUTHOR
-	let g:UltiSnipsListSnippets="<c-d>"
+	" disable expansion with <Tab> as handled by completion
+	let g:UltiSnipsExpandTrigger = "<nop>"
 	autocmd BufRead,BufNewFile,BufEnter *Spec.php UltiSnipsAddFiletypes php-phpspec
 	" }}}
 Plug 'honza/vim-snippets'
@@ -195,15 +196,9 @@ Plug 'kassio/neoterm'
 	" }}}
 " Neovim specific plugins {{{
 if has('nvim')
-	Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
-		let g:deoplete#enable_at_startup = 1
-	Plug 'deoplete-plugins/deoplete-lsp'
 	Plug 'neovim/nvim-lspconfig'
 	Plug 'williamboman/mason.nvim'
 	Plug 'williamboman/mason-lspconfig.nvim'
-	Plug 'Shougo/neco-vim'
-	Plug 'deathlyfrantic/deoplete-spell'
-	Plug 'zchee/deoplete-go', { 'for': 'go', 'do': 'make'}
 	Plug 'LunarVim/bigfile.nvim'
 	Plug 'akinsho/toggleterm.nvim'
 	Plug 'nvim-lua/plenary.nvim'
@@ -232,11 +227,6 @@ set complete+=kspell
 
 " Turn on line numbers
 set number
-
-" Add ALE as a Deoplete source 
-if exists('*deoplete#custom#option')
-  call deoplete#custom#option('sources', {'_': ['ale']})
-endif
 
 " Status bar
 set laststatus=2     " always show
@@ -376,8 +366,69 @@ autocmd BufNewFile .editorconfig 0r $HOME/.vim/templates/editorconfig
 " }}}
 
 " Completion {{{
-" Turn off complete option preview
-set completeopt-=preview
+if exists('+autocomplete')
+  set autocomplete
+
+  " Show the popup menu
+  set completeopt+=menuone,noselect,popup
+
+  " Consult omnifunc as a source
+  set complete+=o
+
+  " Add UltiSnips triggers as a complete source
+  set complete+=FUSnippetsComplete
+endif
+
+" Disable autocomplete on whitespace
+function! s:DisableAutocompleteOnWhitespace() abort
+  if &buftype !=# '' || !exists('+autocomplete')
+    return
+  endif
+  if v:char =~# '\s' && &l:autocomplete
+    let &l:autocomplete = 0
+    let b:autocomplete_disabled = 1
+  elseif exists('b:autocomplete_disabled') && v:char !~# '\s'
+    let &l:autocomplete = 1
+    unlet b:autocomplete_disabled
+  endif
+endfunction
+augroup DisableAutocompleteOnWhitespace
+  autocmd!
+  autocmd InsertCharPre * call s:DisableAutocompleteOnWhitespace()
+augroup END
+
+" Add UltiSnips triggers as a complete source
+function! USnippetsComplete(findstart, base) abort
+  if a:findstart
+    " Find the start of the keyword under the cursor
+    let l:start = searchpos('\<', 'bnW', line('.'))[1] - 1
+    return l:start < 0 ? col('.') - 1 : l:start
+  endif
+  let l:items = []
+  for [l:trigger, l:desc] in items(UltiSnips#SnippetsInCurrentScope())
+    if !empty(a:base) && strcharpart(l:trigger, 0, strcharlen(a:base)) ==? a:base
+      call add(l:items, {
+      \   'word': l:trigger,
+      \   'kind': 'snippet',
+      \   'info': l:desc,
+      \   'user_data': 'ultisnips',
+      \ })
+    endif
+  endfor
+  return l:items
+endfunction
+
+function! USnippetsExpandCompleted() abort
+  let l:ud = get(v:completed_item, 'user_data', '')
+  if type(l:ud) == v:t_string && l:ud ==# 'ultisnips'
+    call UltiSnips#ExpandSnippet()
+  endif
+endfunction
+
+augroup USnippetsExpandOnCompleteDone
+  autocmd!
+  autocmd CompleteDone * call USnippetsExpandCompleted()
+augroup END
 " }}}
 
 " Emoji {{{

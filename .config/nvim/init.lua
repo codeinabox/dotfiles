@@ -10,6 +10,26 @@ vim.api.nvim_create_autocmd({"TermOpen"}, {
   command = "setlocal nospell",
 })
 
+-- Enable LSP auto-completion
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("my.lsp", { clear = true }),
+  callback = function(ev)
+    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+    if client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, ev.buf, {})
+    end
+  end,
+})
+
+-- No auto-completion menu in the Telescope prompt
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "TelescopePrompt",
+  group = vim.api.nvim_create_augroup("my.completion", { clear = true }),
+  callback = function()
+    vim.bo.autocomplete = false
+  end,
+})
+
 -- Set test strategy to toggleterm
 vim.g['test#strategy'] = "toggleterm"
 
