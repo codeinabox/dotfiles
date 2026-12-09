@@ -1,2 +1,2 @@
-theme = Zenwritten Light
+theme = light:Pencil Light, dark:Pencil Dark
 shell-integration-features = no-title

@@ -14,8 +14,7 @@ endif
 call plug#begin('~/.vim/plugged')
 
 Plug 'junegunn/vim-emoji'
-Plug 'chriskempson/base16-vim'
-Plug 'daviesjamie/vim-base16-lightline'
+Plug 'reedes/vim-colors-pencil'
 Plug 'scrooloose/nerdtree'
 Plug 'ryanoasis/vim-devicons'
 Plug 'Xuyuanp/nerdtree-git-plugin'
@@ -37,7 +36,7 @@ Plug 'tpope/vim-fugitive'
 Plug 'itchyny/lightline.vim'
 	" Lightline {{{
 	let g:lightline = {
-	\ 'colorscheme': 'base16',
+	\ 'colorscheme': 'pencil',
 	\ 'active': {
 	\   'left': [ [ 'mode', 'paste' ],
 	\             [ 'gitbranch', 'gitgutter', 'readonly', 'relativepath', 'modified' ] ],
@@ -332,7 +331,7 @@ set termguicolors
 set t_Co=256	" Enable 256 colours
 set background=light
 try
-    colorscheme base16-tomorrow
+    colorscheme pencil
 catch
     colorscheme default
 endtry
@@ -340,7 +339,7 @@ endtry
 
 if $BACKGROUND == 'dark'
   set background=dark
-  colorscheme base16-tomorrow-night-eighties
+  colorscheme pencil
 endif
 
 " Comments in italics

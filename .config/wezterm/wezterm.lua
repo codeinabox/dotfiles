@@ -23,9 +23,9 @@ end
 
 function scheme_for_appearance(appearance)
   if appearance:find 'Dark' then
-    return 'Tomorrow Night Eighties'
+    return 'PencilDark'
   else
-    return 'Tomorrow'
+    return 'PencilLight'
   end
 end
 
