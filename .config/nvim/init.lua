@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.g['test#strategy'] = "toggleterm"
 
 require("bigfile").setup {
-  filesize = 2,
+  filesize = 3,
   features = { -- features to disable
     "indent_blankline",
     "illuminate",
