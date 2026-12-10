@@ -193,6 +193,7 @@ Plug 'kassio/neoterm'
 	let g:neoterm_autoscroll = 1
 	let g:neoterm_default_mod = 'belowright'
 	" }}}
+Plug 'mechatroner/rainbow_csv'
 " Neovim specific plugins {{{
 if has('nvim')
 	Plug 'neovim/nvim-lspconfig'
